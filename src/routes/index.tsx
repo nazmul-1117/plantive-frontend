@@ -9,6 +9,8 @@ import DashboardPage from "@/pages/user/DashboardPage"
 import GardensPage from "@/pages/user/GardensPage"
 import GardenDetailsPage from "@/pages/user/GardenDetailsPage"
 import PlantDetailsPage from "@/pages/user/PlantDetailsPage"
+import PlantHealthPage from "@/pages/user/PlantHealthPage"
+
 
 // function ComingSoon({ title }: { title: string }) {
 //   return (
@@ -77,6 +79,8 @@ function AppRoutes() {
           path="/gardens/:gardenId/plants/:plantId"
           element={<PlantDetailsPage />}
         />
+
+        <Route path="/plant-health" element={<PlantHealthPage />} />
       </Route>
 
 

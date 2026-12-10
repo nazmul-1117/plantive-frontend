@@ -19,7 +19,7 @@ const navigationItems = [
     { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
     { label: "My Gardens", icon: Sprout, path: "/gardens" },
     { label: "Plant Health", icon: Flower2, path: "/plant-health" },
-    { label: "Reminders", icon: Bell },
+    { label: "Reminders", icon: Bell, path: "/reminders" },
     { label: "GreenMind AI", icon: Bot },
     { label: "Community", icon: Users },
     { label: "Marketplace", icon: ShoppingBag },
