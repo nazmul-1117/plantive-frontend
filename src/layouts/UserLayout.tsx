@@ -20,8 +20,8 @@ const navigationItems = [
     { label: "My Gardens", icon: Sprout, path: "/gardens" },
     { label: "Plant Health", icon: Flower2, path: "/plant-health" },
     { label: "Reminders", icon: Bell, path: "/reminders" },
-    { label: "GreenMind AI", icon: Bot },
-    { label: "Community", icon: Users },
+    { label: "GreenMind AI", icon: Bot, path: "/greenmind" },
+    { label: "Community", icon: Users, path: "/community" },
     { label: "Marketplace", icon: ShoppingBag },
 ]
 
