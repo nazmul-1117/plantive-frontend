@@ -22,7 +22,7 @@ const navigationItems = [
     { label: "Reminders", icon: Bell, path: "/reminders" },
     { label: "GreenMind AI", icon: Bot, path: "/greenmind" },
     { label: "Community", icon: Users, path: "/community" },
-    { label: "Marketplace", icon: ShoppingBag },
+    { label: "Marketplace", icon: ShoppingBag, path: "/marketplace" },
 ]
 
 function UserLayout() {
