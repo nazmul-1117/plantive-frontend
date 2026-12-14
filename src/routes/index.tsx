@@ -13,6 +13,7 @@ import PlantHealthPage from "@/pages/user/PlantHealthPage"
 import RemindersPage from "@/pages/user/RemindersPage"
 import GreenMindPage from "@/pages/user/GreenMindPage"
 import CommunityPage from "@/pages/user/CommunityPage"
+import MarketplacePage from "@/pages/user/MarketplacePage"
 
 // function ComingSoon({ title }: { title: string }) {
 //   return (
@@ -86,6 +87,7 @@ function AppRoutes() {
         <Route path="/reminders" element={<RemindersPage />} />
         <Route path="/greenmind" element={<GreenMindPage />} />
         <Route path="/community" element={<CommunityPage />} />
+        <Route path="/marketplace" element={<MarketplacePage />} />
 
       </Route>
 
