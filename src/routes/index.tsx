@@ -1,4 +1,3 @@
-
 import { Link, Route, Routes } from "react-router"
 
 import HomePage from "@/pages/user/HomePage"
@@ -14,27 +13,7 @@ import RemindersPage from "@/pages/user/RemindersPage"
 import GreenMindPage from "@/pages/user/GreenMindPage"
 import CommunityPage from "@/pages/user/CommunityPage"
 import MarketplacePage from "@/pages/user/MarketplacePage"
-
-// function ComingSoon({ title }: { title: string }) {
-//   return (
-//     <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-6">
-//       <h1 className="text-3xl font-bold text-green-800">
-//         {title}
-//       </h1>
-
-//       <p className="text-gray-600">
-//         This feature is coming soon to Plantive.
-//       </p>
-
-//       <Link
-//         to="/"
-//         className="text-green-700 underline underline-offset-4"
-//       >
-//         Back to Home
-//       </Link>
-//     </main>
-//   )
-// }
+import ProfilePage from "@/pages/user/ProfilePage" // 👈 1. Added Import
 
 function NotFoundPage() {
   return (
@@ -59,38 +38,23 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
 
-      <Route
-        path="/login"
-        element={<LoginPage />}
-      />
-
-      <Route
-        path="/register"
-        element={<RegisterPage />}
-      />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
       <Route element={<UserLayout />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/gardens" element={<GardensPage />} />
-
-        <Route
-          path="/gardens/:gardenId"
-          element={<GardenDetailsPage />}
-        />
-
-        <Route
-          path="/gardens/:gardenId/plants/:plantId"
-          element={<PlantDetailsPage />}
-        />
-
+        <Route path="/gardens/:gardenId" element={<GardenDetailsPage />} />
+        <Route path="/gardens/:gardenId/plants/:plantId" element={<PlantDetailsPage />} />
         <Route path="/plant-health" element={<PlantHealthPage />} />
         <Route path="/reminders" element={<RemindersPage />} />
         <Route path="/greenmind" element={<GreenMindPage />} />
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/marketplace" element={<MarketplacePage />} />
-
+        
+        {/* 👇 2. Added Profile Route */}
+        <Route path="/profile" element={<ProfilePage />} />
       </Route>
-
 
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

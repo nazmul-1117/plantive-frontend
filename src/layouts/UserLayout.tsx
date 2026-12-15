@@ -1,4 +1,3 @@
-
 import { Link, NavLink, Outlet } from "react-router"
 import {
     LayoutDashboard,
@@ -13,7 +12,6 @@ import {
     Settings,
     ChevronRight,
 } from "lucide-react"
-
 
 const navigationItems = [
     { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
@@ -84,22 +82,25 @@ function UserLayout() {
 
                 </nav>
 
-                {/* Sidebar bottom */}
+                {/* Sidebar bottom - NOW CLICKABLE */}
                 <div className="border-t border-green-100 p-4">
-                    <div className="flex items-center gap-3 rounded-xl bg-green-50 p-3">
-                        <CircleUserRound className="text-primary" size={34} />
+                    <Link 
+                        to="/profile" 
+                        className="group flex items-center gap-3 rounded-xl bg-green-50 p-3 transition hover:bg-green-100"
+                    >
+                        <CircleUserRound className="text-primary transition group-hover:scale-105" size={34} />
 
                         <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold text-foreground">
                                 Plantive User
                             </p>
-                            <p className="text-xs text-muted-foreground">
-                                Gardener
+                            <p className="text-xs text-muted-foreground group-hover:text-primary">
+                                Profile & Settings
                             </p>
                         </div>
 
-                        <Settings size={17} className="text-muted-foreground" />
-                    </div>
+                        <Settings size={17} className="text-muted-foreground transition group-hover:text-primary" />
+                    </Link>
                 </div>
             </aside>
 
@@ -126,14 +127,18 @@ function UserLayout() {
                             <Bell size={19} />
                         </button>
 
-                        <div className="hidden items-center gap-2 sm:flex">
-                            <CircleUserRound size={34} className="text-primary" />
+                        {/* Header User Section - NOW CLICKABLE */}
+                        <Link 
+                            to="/profile" 
+                            className="group hidden items-center gap-2 rounded-xl p-1.5 pr-3 transition hover:bg-green-50 sm:flex"
+                        >
+                            <CircleUserRound size={34} className="text-primary transition group-hover:scale-105" />
                             <div>
                                 <p className="text-sm font-semibold">Plantive User</p>
-                                <p className="text-xs text-muted-foreground">My Account</p>
+                                <p className="text-xs text-muted-foreground group-hover:text-primary">Profile & Settings</p>
                             </div>
-                            <ChevronRight size={16} className="text-muted-foreground" />
-                        </div>
+                            <ChevronRight size={16} className="text-muted-foreground transition group-hover:text-primary" />
+                        </Link>
                     </div>
                 </header>
 
