@@ -24,6 +24,20 @@ const navigationItems = [
 ]
 
 function UserLayout() {
+
+    const savedProfile = localStorage.getItem("plantive_profile_demo")
+
+    let userName = "Plantive User"
+
+    if (savedProfile) {
+        try {
+            const parsedProfile = JSON.parse(savedProfile)
+            userName = parsedProfile.name || "Plantive User"
+        } catch {
+            userName = "Plantive User"
+        }
+    }
+
     return (
         <div className="min-h-screen bg-[#f8faf7] lg:flex">
 
@@ -84,15 +98,15 @@ function UserLayout() {
 
                 {/* Sidebar bottom - NOW CLICKABLE */}
                 <div className="border-t border-green-100 p-4">
-                    <Link 
-                        to="/profile" 
+                    <Link
+                        to="/profile"
                         className="group flex items-center gap-3 rounded-xl bg-green-50 p-3 transition hover:bg-green-100"
                     >
                         <CircleUserRound className="text-primary transition group-hover:scale-105" size={34} />
 
                         <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold text-foreground">
-                                Plantive User
+                                {userName}
                             </p>
                             <p className="text-xs text-muted-foreground group-hover:text-primary">
                                 Profile & Settings
@@ -128,13 +142,13 @@ function UserLayout() {
                         </button>
 
                         {/* Header User Section - NOW CLICKABLE */}
-                        <Link 
-                            to="/profile" 
+                        <Link
+                            to="/profile"
                             className="group hidden items-center gap-2 rounded-xl p-1.5 pr-3 transition hover:bg-green-50 sm:flex"
                         >
                             <CircleUserRound size={34} className="text-primary transition group-hover:scale-105" />
                             <div>
-                                <p className="text-sm font-semibold">Plantive User</p>
+                                <p className="text-sm font-semibold">{userName}</p>
                                 <p className="text-xs text-muted-foreground group-hover:text-primary">Profile & Settings</p>
                             </div>
                             <ChevronRight size={16} className="text-muted-foreground transition group-hover:text-primary" />
@@ -180,6 +194,18 @@ function UserLayout() {
                         }
                     >
                         Plant Health
+                    </NavLink>
+
+                    <NavLink
+                        to="/profile"
+                        className={({ isActive }) =>
+                            `shrink-0 rounded-lg px-4 py-2 text-sm font-medium ${isActive
+                                ? "bg-primary text-white"
+                                : "bg-green-50 text-muted-foreground"
+                            }`
+                        }
+                    >
+                        Profile
                     </NavLink>
                 </nav>
 
