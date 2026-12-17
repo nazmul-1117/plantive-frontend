@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from "react-router"
+import { Link, Navigate, Route, Routes } from "react-router"
 
 import HomePage from "@/pages/user/HomePage"
 import LoginPage from "@/pages/user/LoginPage"
@@ -14,6 +14,10 @@ import GreenMindPage from "@/pages/user/GreenMindPage"
 import CommunityPage from "@/pages/user/CommunityPage"
 import MarketplacePage from "@/pages/user/MarketplacePage"
 import ProfilePage from "@/pages/user/ProfilePage" // 👈 1. Added Import
+
+// admin pages
+import AdminLayout from "@/layouts/AdminLayout"
+import AdminDashboardPage from "@/pages/admin/AdminDashboardPage"
 
 function NotFoundPage() {
   return (
@@ -51,9 +55,15 @@ function AppRoutes() {
         <Route path="/greenmind" element={<GreenMindPage />} />
         <Route path="/community" element={<CommunityPage />} />
         <Route path="/marketplace" element={<MarketplacePage />} />
-        
+
         {/* 👇 2. Added Profile Route */}
         <Route path="/profile" element={<ProfilePage />} />
+      </Route>
+
+      {/* Admin Routes */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<AdminDashboardPage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />
