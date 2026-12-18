@@ -18,6 +18,7 @@ import ProfilePage from "@/pages/user/ProfilePage" // 👈 1. Added Import
 // admin pages
 import AdminLayout from "@/layouts/AdminLayout"
 import AdminDashboardPage from "@/pages/admin/AdminDashboardPage"
+import AdminUsersPage from "@/pages/admin/AdminUsersPage"
 
 function NotFoundPage() {
   return (
@@ -63,7 +64,9 @@ function AppRoutes() {
       {/* Admin Routes */}
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="dashboard" replace />} />
+        
         <Route path="dashboard" element={<AdminDashboardPage />} />
+        <Route path="users" element={<AdminUsersPage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />
