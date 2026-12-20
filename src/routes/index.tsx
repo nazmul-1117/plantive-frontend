@@ -20,6 +20,8 @@ import AdminLayout from "@/layouts/AdminLayout"
 import AdminDashboardPage from "@/pages/admin/AdminDashboardPage"
 import AdminUsersPage from "@/pages/admin/AdminUsersPage"
 import AdminSpeciesPage from "@/pages/admin/AdminSpeciesPage"
+import AdminProductsPage from "@/pages/admin/AdminProductsPage"
+import AdminCategoriesPage from "@/pages/admin/AdminCategoriesPage"
 
 function NotFoundPage() {
   return (
@@ -69,6 +71,8 @@ function AppRoutes() {
         <Route path="dashboard" element={<AdminDashboardPage />} />
         <Route path="users" element={<AdminUsersPage />} />
         <Route path="species" element={<AdminSpeciesPage />} />
+        <Route path="products" element={<AdminProductsPage />} />
+        <Route path="categories" element={<AdminCategoriesPage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />
