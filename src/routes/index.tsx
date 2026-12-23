@@ -23,6 +23,7 @@ import AdminSpeciesPage from "@/pages/admin/AdminSpeciesPage"
 import AdminProductsPage from "@/pages/admin/AdminProductsPage"
 import AdminCategoriesPage from "@/pages/admin/AdminCategoriesPage"
 import AdminCommunityPage from "@/pages/admin/AdminCommunityPage"
+import AdminAnalyticsPage from "@/pages/admin/AdminAnalyticsPage"
 
 function NotFoundPage() {
   return (
@@ -75,6 +76,7 @@ function AppRoutes() {
         <Route path="products" element={<AdminProductsPage />} />
         <Route path="categories" element={<AdminCategoriesPage />} />
         <Route path="community" element={<AdminCommunityPage />} />
+        <Route path="analytics" element={<AdminAnalyticsPage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />
