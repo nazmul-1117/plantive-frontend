@@ -1,6 +1,8 @@
 
-import { useState } from "react"
-import { Link } from "react-router"
+import { useState, type FormEvent } from "react"
+import { Link, useNavigate, useLocation } from "react-router"
+import axios from "axios"
+
 import {
   ArrowRight,
   Eye,
@@ -10,14 +12,57 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { useAuth } from "@/contexts/AuthContext"
+
 
 function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
-  const [notice, setNotice] = useState("")
+  const [identifier, setIdentifier] = useState("")
+  const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+
+const from =
+  (location.state as { from?: { pathname?: string } } | null)?.from
+    ?.pathname || "/dashboard"
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setNotice("Login UI is ready. Backend authentication will be connected later.")
+
+    setError("")
+    setIsSubmitting(true)
+
+    try {
+      await login({
+        identifier: identifier.trim(),
+        password,
+      })
+
+      navigate(from, { replace: true })
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        const responseData = err.response?.data
+
+        const message =
+          responseData?.detail ||
+          responseData?.message ||
+          responseData?.details
+
+        setError(
+          typeof message === "string"
+            ? message
+            : "Login failed. Please check your credentials and try again."
+        )
+      } else {
+        setError("Something went wrong. Please try again.")
+      }
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -52,22 +97,24 @@ function LoginPage() {
           {/* Login form */}
           <form onSubmit={handleSubmit} className="space-y-5">
 
-            {/* Email */}
+            {/* Email or username */}
             <div>
               <label
-                htmlFor="email"
+                htmlFor="identifier"
                 className="mb-2 block text-sm font-medium"
               >
-                Email address
+                Email address or username
               </label>
 
               <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                autoComplete="email"
+                id="identifier"
+                name="identifier"
+                type="text"
+                placeholder="Enter your email or username"
+                autoComplete="username"
                 required
+                value={identifier}
+                onChange={(event) => setIdentifier(event.target.value)}
                 className="h-12 w-full rounded-lg border border-input bg-white px-4 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
               />
             </div>
@@ -98,6 +145,8 @@ function LoginPage() {
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   className="h-12 w-full rounded-lg border border-input bg-white px-4 pr-12 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
 
@@ -112,36 +161,27 @@ function LoginPage() {
               </div>
             </div>
 
-            {/* Remember me */}
-            <div className="flex items-center gap-2">
-              <input
-                id="remember"
-                name="remember"
-                type="checkbox"
-                className="size-4 accent-primary"
-              />
-
-              <label
-                htmlFor="remember"
-                className="text-sm text-muted-foreground"
-              >
-                Remember me
-              </label>
-            </div>
-
             {/* Submit */}
-            <Button type="submit" size="lg" className="w-full">
-              Sign In
-              <ArrowRight className="ml-2" size={18} />
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Signing in..." : "Sign In"}
+
+              {!isSubmitting && (
+                <ArrowRight className="ml-2" size={18} />
+              )}
             </Button>
 
-            {/* Frontend-only feedback */}
-            {notice && (
+            {/* Error feedback */}
+            {error && (
               <p
-                role="status"
-                className="rounded-lg bg-green-50 p-3 text-sm text-primary"
+                role="alert"
+                className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
               >
-                {notice}
+                {error}
               </p>
             )}
           </form>
@@ -171,6 +211,7 @@ function LoginPage() {
             alt="Lush green plants in a garden"
             className="h-full w-full object-cover opacity-30"
           />
+
           <div className="absolute inset-0 bg-gradient-to-br from-green-950/80 to-green-800/70" />
         </div>
 

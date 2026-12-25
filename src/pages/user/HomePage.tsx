@@ -14,8 +14,10 @@ import {
 
 import { Button } from "@/components/ui/button"
 import FeatureCard from "@/components/common/feature-card"
+import { useAuth } from "@/contexts/AuthContext"
 
 function HomePage() {
+  const { user, isAuthenticated, isLoading } = useAuth()
   const features = [
     {
       icon: Sprout,
@@ -80,13 +82,49 @@ function HomePage() {
 
           {/* Authentication */}
           <div className="hidden items-center gap-3 sm:flex">
-            <Button variant="ghost" nativeButton={false} render={<Link to="/login" />}>
-              Log in
-            </Button>
+            {isLoading ? (
+              <span className="text-sm text-muted-foreground">
+                Loading...
+              </span>
+            ) : isAuthenticated ? (
+              <>
+                <span className="text-sm text-muted-foreground">
+                  Welcome, {user?.first_name}
+                </span>
 
-            <Button nativeButton={false} render={<Link to="/register" />}>
-              Get Started
-            </Button>
+                <Button
+                  variant="ghost"
+                  nativeButton={false}
+                  render={<Link to="/profile" />}
+                >
+                  My Profile
+                </Button>
+
+                <Button
+                  nativeButton={false}
+                  render={<Link to="/dashboard" />}
+                >
+                  Dashboard
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  nativeButton={false}
+                  render={<Link to="/login" />}
+                >
+                  Log in
+                </Button>
+
+                <Button
+                  nativeButton={false}
+                  render={<Link to="/register" />}
+                >
+                  Get Started
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile menu icon (visual only for this step) */}
@@ -127,9 +165,11 @@ function HomePage() {
             <Button
               size="lg"
               nativeButton={false}
-              render={<Link to="/register" />}
+              render={
+                <Link to={isAuthenticated ? "/dashboard" : "/register"} />
+              }
             >
-              Start Growing
+              {isAuthenticated ? "Go to Dashboard" : "Start Growing"}
               <ArrowRight className="ml-2" size={18} />
             </Button>
 
@@ -315,26 +355,53 @@ function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Button
-              size="lg"
-              variant="secondary"
-              nativeButton={false}
-              render={<Link to="/register" />}
-            >
-              Get Started Today
-              <ArrowRight className="ml-2" size={18} />
-            </Button>
+            {isAuthenticated ? (
+              <>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  nativeButton={false}
+                  render={<Link to="/dashboard" />}
+                >
+                  Go to Dashboard
+                  <ArrowRight className="ml-2" size={18} />
+                </Button>
 
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-primary"
-              nativeButton={false}
-              render={<Link to="/login" />}
-            >
-              Log In
-            </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white text-white hover:bg-white hover:text-primary"
+                  nativeButton={false}
+                  render={<Link to="/profile" />}
+                >
+                  My Profile
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  nativeButton={false}
+                  render={<Link to="/register" />}
+                >
+                  Get Started Today
+                  <ArrowRight className="ml-2" size={18} />
+                </Button>
+
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white text-white hover:bg-white hover:text-primary"
+                  nativeButton={false}
+                  render={<Link to="/login" />}
+                >
+                  Log In
+                </Button>
+              </>
+            )}
           </div>
+
         </div>
       </section>
 
@@ -375,10 +442,36 @@ function HomePage() {
           {/* Account */}
           <div>
             <h3 className="font-semibold">Account</h3>
-
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
-              <li><Link to="/login" className="hover:text-primary">Log In</Link></li>
-              <li><Link to="/register" className="hover:text-primary">Create Account</Link></li>
+              {isAuthenticated ? (
+                <>
+                  <li>
+                    <Link to="/dashboard" className="hover:text-primary">
+                      Dashboard
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/profile" className="hover:text-primary">
+                      My Profile
+                    </Link>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <Link to="/login" className="hover:text-primary">
+                      Log In
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link to="/register" className="hover:text-primary">
+                      Create Account
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
         </div>

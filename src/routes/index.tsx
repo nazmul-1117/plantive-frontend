@@ -26,6 +26,9 @@ import AdminCommunityPage from "@/pages/admin/AdminCommunityPage"
 import AdminAnalyticsPage from "@/pages/admin/AdminAnalyticsPage"
 import AdminSettingsPage from "@/pages/admin/AdminSettingsPage"
 
+// authentication
+import ProtectedRoute from "./ProtectedRoute"
+
 function NotFoundPage() {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center gap-4 p-6">
@@ -52,25 +55,28 @@ function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      <Route element={<UserLayout />}>
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/gardens" element={<GardensPage />} />
-        <Route path="/gardens/:gardenId" element={<GardenDetailsPage />} />
-        <Route path="/gardens/:gardenId/plants/:plantId" element={<PlantDetailsPage />} />
-        <Route path="/plant-health" element={<PlantHealthPage />} />
-        <Route path="/reminders" element={<RemindersPage />} />
-        <Route path="/greenmind" element={<GreenMindPage />} />
-        <Route path="/community" element={<CommunityPage />} />
-        <Route path="/marketplace" element={<MarketplacePage />} />
-
-        {/* 👇 2. Added Profile Route */}
-        <Route path="/profile" element={<ProfilePage />} />
+      <Route element={<ProtectedRoute />}>
+        <Route element={<UserLayout />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/gardens" element={<GardensPage />} />
+          <Route path="/gardens/:gardenId" element={<GardenDetailsPage />} />
+          <Route
+            path="/gardens/:gardenId/plants/:plantId"
+            element={<PlantDetailsPage />}
+          />
+          <Route path="/plant-health" element={<PlantHealthPage />} />
+          <Route path="/reminders" element={<RemindersPage />} />
+          <Route path="/greenmind" element={<GreenMindPage />} />
+          <Route path="/community" element={<CommunityPage />} />
+          <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
       </Route>
 
       {/* Admin Routes */}
       <Route path="/admin" element={<AdminLayout />}>
         <Route index element={<Navigate to="dashboard" replace />} />
-        
+
         <Route path="dashboard" element={<AdminDashboardPage />} />
         <Route path="users" element={<AdminUsersPage />} />
         <Route path="species" element={<AdminSpeciesPage />} />
